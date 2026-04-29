@@ -1,0 +1,382 @@
+// ==UserScript==
+// @name         海基科技自动刷课助手（视频页目录版）
+// @namespace    https://github.com/haijikeji-auto
+// @version      1.0.4
+// @description  在视频播放页面直接操作课程目录 | 自动播放 | 自动点击下一节 | 无需返回列表页
+// @match        *://*.haiqikeji.com/*
+// @match        *://nhjcxy.haiqikeji.com/*
+// @icon         data:image/png;base64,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
+// @grant        GM_addStyle
+// @grant        GM_notification
+// @run-at       document-idle
+// ==/UserScript==
+
+(function() {
+    'use strict';
+
+    // ==================== 配置 ====================
+    const CONFIG = {
+        VERSION: "1.0.4",
+        CHECK_INTERVAL: 3000,       // 检查间隔（毫秒）
+        CLICK_DELAY: 1000,          // 点击下一节的延迟
+    };
+
+    // ==================== UI面板 ====================
+    let statusEl = null;
+
+    function createPanel() {
+        const div = document.createElement("div");
+        div.id = "hj-panel";
+        div.innerHTML = `
+            <div style="background:#1e1e1e; color:#4ec9b0; padding:8px 12px; border-radius:8px; font-size:12px; font-family:monospace; border-left: 3px solid #4ec9b0;">
+                🎯 海基科技刷课助手 | <span id="hj-status">启动中...</span>
+            </div>
+        `;
+        div.style.cssText = `
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 999999;
+            background: rgba(30,30,30,0.95);
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+            font-family: monospace;
+            cursor: pointer;
+        `;
+        document.body.appendChild(div);
+        statusEl = document.getElementById("hj-status");
+    }
+
+    function updateStatus(msg) {
+        if (statusEl) statusEl.textContent = msg;
+        console.log(`[海基科技] ${msg}`);
+    }
+
+    function notify(title, text) {
+        GM_notification({ title, text, timeout: 3000 });
+    }
+
+    // ==================== 查找课程目录容器 ====================
+    function findCatalog() {
+        // 常见的选择器列表
+        const selectors = [
+            '.course-catalog',
+            '.chapter-list',
+            '.lesson-list',
+            '.sidebar',
+            '.catalog',
+            '.course-menu',
+            '.left-menu',
+            '.video-list',
+            '.catalog-container',
+            '#catalog',
+            '#chapterList',
+            '#lessonList',
+            '.el-tree',           // Element UI 的树组件
+            '.ant-tree',          // Ant Design 的树组件
+        ];
+        
+        for (let selector of selectors) {
+            const el = document.querySelector(selector);
+            if (el) {
+                console.log(`[海基科技] 找到目录容器: ${selector}`);
+                return el;
+            }
+        }
+        
+        // 如果都没找到，尝试找包含多个 nodeId 链接的容器
+        const links = document.querySelectorAll('a[href*="nodeId"]');
+        if (links.length > 0 && links[0].closest('div, ul, .list')) {
+            const container = links[0].closest('div, ul, .list');
+            console.log(`[海基科技] 通过链接找到容器:`, container.className);
+            return container;
+        }
+        
+        return null;
+    }
+
+    // ==================== 查找所有课程项 ====================
+    function findLessonItems(catalog) {
+        if (!catalog) return [];
+        
+        const selectors = [
+            '.chapter-item',
+            '.lesson-item',
+            '.video-item',
+            '.catalog-item',
+            '.menu-item',
+            'li',
+            '.tree-node',
+            '.ant-tree-node',
+            '.el-tree-node'
+        ];
+        
+        for (let selector of selectors) {
+            const items = catalog.querySelectorAll(selector);
+            if (items.length > 0) {
+                console.log(`[海基科技] 找到 ${items.length} 个课程项，使用选择器: ${selector}`);
+                return items;
+            }
+        }
+        
+        // 如果都没找到，直接找所有包含 nodeId 链接的元素
+        const links = catalog.querySelectorAll('a[href*="nodeId"]');
+        if (links.length > 0) {
+            console.log(`[海基科技] 找到 ${links.length} 个视频链接`);
+            return links;
+        }
+        
+        return [];
+    }
+
+    // ==================== 检查项是否已完成 ====================
+    function isItemCompleted(item) {
+        const text = item.innerText || "";
+        // 检查是否包含完成时间（格式：2026-04-09 21:21:19）
+        const hasDate = /\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}:\d{2}/.test(text);
+        const hasComplete = text.includes('已完成') || text.includes('100%') || text.includes('已学');
+        return hasDate || hasComplete;
+    }
+
+    // ==================== 检查项是否是当前播放的 ====================
+    function isItemActive(item) {
+        // 检查类名
+        const hasActiveClass = item.classList.contains('active') || 
+                               item.classList.contains('current') || 
+                               item.classList.contains('on') ||
+                               item.classList.contains('playing');
+        
+        if (hasActiveClass) return true;
+        
+        // 检查样式
+        const style = item.getAttribute('style') || "";
+        if (style.includes('active') || style.includes('current')) return true;
+        
+        // 检查是否包含特殊标记
+        const html = item.innerHTML || "";
+        if (html.includes('active') || html.includes('current')) return true;
+        
+        return false;
+    }
+
+    // ==================== 获取视频标题 ====================
+    function getItemTitle(item) {
+        const link = item.querySelector('a');
+        if (link) return link.innerText?.trim() || "未知";
+        return item.innerText?.trim()?.slice(0, 30) || "未知";
+    }
+
+    // ==================== 核心：点击下一节 ====================
+    function clickNextLesson() {
+        updateStatus("正在查找课程目录...");
+        
+        // 1. 找到目录容器
+        const catalog = findCatalog();
+        if (!catalog) {
+            updateStatus("❌ 未找到课程目录，请查看控制台");
+            console.error("[海基科技] 未找到课程目录容器");
+            return false;
+        }
+        
+        // 2. 找到所有课程项
+        const items = findLessonItems(catalog);
+        if (items.length === 0) {
+            updateStatus("❌ 目录中没有找到课程项");
+            console.error("[海基科技] 目录中没有找到课程项");
+            return false;
+        }
+        
+        // 3. 遍历，找到当前播放的位置
+        let currentIndex = -1;
+        let firstUnfinishedIndex = -1;
+        
+        for (let i = 0; i < items.length; i++) {
+            const item = items[i];
+            const isActive = isItemActive(item);
+            const isCompleted = isItemCompleted(item);
+            const title = getItemTitle(item);
+            
+            console.log(`[海基科技] [${i}] ${title} | active:${isActive} | completed:${isCompleted}`);
+            
+            if (isActive) {
+                currentIndex = i;
+                console.log(`[海基科技] 当前播放位置: 第${i + 1}个 - ${title}`);
+            }
+            
+            // 记录第一个未完成的（用于备用）
+            if (firstUnfinishedIndex === -1 && !isCompleted) {
+                firstUnfinishedIndex = i;
+            }
+        }
+        
+        // 4. 如果找到了当前播放，点击下一个
+        if (currentIndex !== -1 && currentIndex + 1 < items.length) {
+            const nextItem = items[currentIndex + 1];
+            const nextTitle = getItemTitle(nextItem);
+            
+            // 检查下一个是否已完成
+            if (isItemCompleted(nextItem)) {
+                updateStatus(`⚠️ 下一节已完成: ${nextTitle}`);
+                console.log(`[海基科技] 下一节已完成，继续往后找...`);
+                
+                // 继续往后找未完成的
+                for (let i = currentIndex + 2; i < items.length; i++) {
+                    if (!isItemCompleted(items[i])) {
+                        const targetItem = items[i];
+                        const targetTitle = getItemTitle(targetItem);
+                        updateStatus(`找到未完成视频: ${targetTitle}`);
+                        console.log(`[海基科技] 跳转到未完成视频: ${targetTitle}`);
+                        
+                        const link = targetItem.querySelector('a');
+                        if (link) {
+                            setTimeout(() => link.click(), CONFIG.CLICK_DELAY);
+                            return true;
+                        }
+                        break;
+                    }
+                }
+                updateStatus("🎉 所有后续视频已完成！");
+                notify("完成", "所有课程已完成！");
+                return false;
+            }
+            
+            // 点击下一个
+            updateStatus(`自动跳转下一节: ${nextTitle}`);
+            console.log(`[海基科技] 点击下一节: ${nextTitle}`);
+            
+            const link = nextItem.querySelector('a');
+            if (link) {
+                setTimeout(() => link.click(), CONFIG.CLICK_DELAY);
+                return true;
+            } else {
+                // 如果项目本身可点击
+                if (nextItem.click) {
+                    setTimeout(() => nextItem.click(), CONFIG.CLICK_DELAY);
+                    return true;
+                }
+            }
+        }
+        
+        // 5. 如果没找到当前播放，但有未完成的视频，点击第一个未完成的
+        if (firstUnfinishedIndex !== -1) {
+            const firstUnfinished = items[firstUnfinishedIndex];
+            const title = getItemTitle(firstUnfinished);
+            updateStatus(`未找到当前播放，跳转到第一个未完成视频: ${title}`);
+            console.log(`[海基科技] 跳转到第一个未完成: ${title}`);
+            
+            const link = firstUnfinished.querySelector('a');
+            if (link) {
+                setTimeout(() => link.click(), CONFIG.CLICK_DELAY);
+                return true;
+            }
+        }
+        
+        updateStatus("🎉 没有找到可播放的视频，可能已完成！");
+        notify("完成", "所有课程已完成！");
+        return false;
+    }
+
+    // ==================== 视频播放控制 ====================
+    let videoEndHandler = false;
+
+    function setupVideo() {
+        const video = document.querySelector('video');
+        if (!video) return false;
+        
+        // 自动播放
+        if (video.paused && !video.ended) {
+            video.muted = true;
+            video.play().catch(e => updateStatus("播放失败: " + e.message));
+            updateStatus("▶ 视频播放中...");
+        }
+        
+        // 监听视频结束
+        if (!videoEndHandler) {
+            videoEndHandler = true;
+            video.addEventListener('ended', () => {
+                updateStatus("✓ 视频播放结束，准备跳转下一节...");
+                setTimeout(() => {
+                    clickNextLesson();
+                }, 500);
+            });
+            console.log("[海基科技] 已绑定视频结束事件");
+        }
+        
+        return true;
+    }
+
+    // ==================== 判断是否有视频 ====================
+    function hasVideo() {
+        return document.querySelector('video') !== null;
+    }
+
+    // ==================== 主循环 ====================
+    let isProcessing = false;
+    let retryCount = 0;
+
+    async function mainLoop() {
+        if (isProcessing) return;
+        isProcessing = true;
+        
+        try {
+            if (hasVideo()) {
+                retryCount = 0;
+                setupVideo();
+            } else {
+                retryCount++;
+                if (retryCount <= 3) {
+                    updateStatus(`等待视频加载... (${retryCount}/3)`);
+                } else if (retryCount === 5) {
+                    updateStatus("未检测到视频，请确认是否在课程页面");
+                }
+            }
+        } catch(e) {
+            console.error("[海基科技] 错误:", e);
+        }
+        
+        isProcessing = false;
+    }
+
+    // ==================== 添加调试帮助 ====================
+    function addDebugHelper() {
+        window.hj_debug = function() {
+            console.log("===== 海基科技调试信息 =====");
+            const catalog = findCatalog();
+            console.log("目录容器:", catalog);
+            if (catalog) {
+                const items = findLessonItems(catalog);
+                console.log("课程项数量:", items.length);
+                items.forEach((item, i) => {
+                    console.log(`[${i}]`, {
+                        title: getItemTitle(item),
+                        isActive: isItemActive(item),
+                        isCompleted: isItemCompleted(item),
+                        className: item.className,
+                        html: item.innerHTML?.slice(0, 100)
+                    });
+                });
+            }
+            console.log("===========================");
+        };
+        console.log("[海基科技] 调试命令: hj_debug()");
+    }
+
+    // ==================== 启动 ====================
+    function init() {
+        createPanel();
+        updateStatus(`脚本已启动 v${CONFIG.VERSION}`);
+        addDebugHelper();
+        
+        // 定时检查
+        setInterval(mainLoop, CONFIG.CHECK_INTERVAL);
+        
+        // 立即执行一次
+        setTimeout(mainLoop, 2000);
+    }
+    
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+})();
